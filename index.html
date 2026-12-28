@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>FAST Campus: Boss Week</title>
+    <meta name="description" content="Team up with friends and clear the bosses off a low-poly FAST-NUCES Islamabad campus." />
+    <script>
+      // If a bad connection loses the game's own code or styling, load the page again, at most 5 times.
+      let lost = false;
+      addEventListener("error", (e) => {
+        const n = Number(sessionStorage.getItem("reloads"));
+        if (lost || !e.target.matches?.("script, link")) return;
+        lost = true;
+        if (n >= 5) return;
+        sessionStorage.setItem("reloads", n + 1);
+        setTimeout(() => location.reload(), 500);
+      }, true);
+      addEventListener("load", () => lost || sessionStorage.removeItem("reloads"));
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b4f9c'/><path d='M9 25V7h14v4H14v4h7v4h-7v6z' fill='%23fff'/></svg>" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="Game view"></canvas>
+
+    <main id="lobby">
+      <form id="card" autocomplete="off">
+        <header><b>FAST-NUCES Islamabad</b><span>Student pass</span></header>
+        <h1>FAST Campus</h1>
+        <fieldset id="modes">
+          <legend>Game</legend>
+          <label><input type="radio" name="mode" value="boss" checked /><b>Boss Week</b><span>Clear four bosses together</span></label>
+          <label><input type="radio" name="mode" value="brawl" /><b>Relative grading</b><span>Everyone against everyone, first to GPA 4.0</span></label>
+          <label><input type="radio" name="mode" value="hide" /><b>Night hide and seek</b><span>Find your friends by torchlight</span></label>
+        </fieldset>
+        <label>Nickname <input id="name" maxlength="16" required placeholder="Your name" /></label>
+        <label>Room code <input id="room" maxlength="8" minlength="3" required pattern="[A-Za-z0-9]{3,8}" title="3 to 8 letters or numbers" /></label>
+        <label>Graphics
+          <select id="quality">
+            <option value="low">Low: phones and older laptops</option>
+            <option value="medium">Medium: volumetric light and bloom</option>
+            <option value="high">High: sharper, thicker grass</option>
+          </select>
+        </label>
+        <button id="play">Enter campus</button>
+        <p id="note" role="status">Friends who type the same code join the same room. Whoever opens it picks the game.</p>
+      </form>
+      <section id="wear" aria-label="Your character">
+        <h2>Your character</h2>
+        <div id="wardrobe"></div>
+        <button type="button" id="shuffle">Surprise me</button>
+      </section>
+    </main>
+
+    <div id="hud" hidden>
+      <div id="dark" hidden></div>
+      <div id="bosses"></div>
+      <ol id="feed" aria-live="polite"></ol>
+      <div id="cross"></div>
+      <div id="scope" hidden></div>
+      <div id="round" hidden><b id="clock"></b><span id="task"></span></div>
+      <div id="arms"><b id="ammo"></b><ol id="guns"></ol></div>
+      <div id="me"><div><i id="hp"></i></div><b id="hpText">100</b><b id="gpa"></b></div>
+      <ol id="ranking" hidden></ol>
+      <p id="buffs"></p>
+      <button id="share" type="button"></button>
+      <p id="hint"><span class="day">WASD move, Shift run, Space jump, C slide, click fire, right click zoom, 1 to 7 weapons, R reload, B N Z emotes, V view, M sound</span><span class="dusk">WASD move, Shift run, Space jump, C slide, F torch, B N Z emotes, V view. Hold your light on someone to find them.</span></p>
+      <div id="stick"><i></i></div>
+      <div id="fire">Fire</div>
+      <div id="pads">
+        <button type="button" data-tap="jump">Jump</button><button type="button" data-tap="slide">Slide</button>
+        <button type="button" data-tap="next" class="day">Swap</button><button type="button" data-tap="reload" class="day">Reload</button>
+        <button type="button" data-tap="emote0" class="day">Dance</button><button type="button" data-tap="torch" class="dusk">Torch</button>
+      </div>
+      <section id="quiz" hidden><h2>Surprise quiz</h2><b></b><div></div></section>
+      <button id="pause" type="button">Menu</button>
+      <section id="menu" hidden>
+        <h2>Paused</h2>
+        <p>The match keeps going.</p>
+        <label id="speed">Mouse speed <input type="range" min="0.3" max="2.5" step="0.1" /></label>
+        <button type="button" id="resume">Keep playing</button>
+        <button type="button" id="leave">Main menu</button>
+      </section>
+      <div id="center" hidden><h2></h2><p></p></div>
+      <section id="victory" hidden>
+        <h2>Campus cleared</h2>
+        <table><thead><tr><th>Player</th><th>GPA</th><th>Damage</th><th>Kills</th><th>Deaths</th></tr></thead><tbody></tbody></table>
+        <p></p>
+      </section>
+    </div>
+    <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

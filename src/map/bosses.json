@@ -1,0 +1,42 @@
+[
+  {
+    "id": "shehryar", "name": "Shehryar Demon", "image": "/assets/bosses/shehryar.png",
+    "lines": ["Surprise quiz!", "This will be in the final.", "Who can solve this?", "Next slide, please."],
+    "face": [335, 236, 90, 112], "hair": {"style": "short", "color": "#0d0c0e"}, "nose": null,
+    "hp": 600, "height": 4.2, "radius": 1.3, "speed": 4.2, "aggro": 32, "leash": 50,
+    "shotDamage": 10, "shotEvery": 1500, "shotCount": 1, "color": "#4de1ff",
+    "patrol": [[-52, -42], [-24, -42], [-24, 14], [-52, 14]]
+  },
+  {
+    "id": "amir", "name": "Amir Don", "image": "/assets/bosses/amir.png",
+    "lines": ["Can you find the exit?", "Backpack, backpack!", "We did it! You did not.", "Say map! Say it louder!"],
+    "face": [209, 107, 66, 79], "hair": {"style": "long", "color": "#100e10"}, "nose": null,
+    "hp": 800, "height": 4.2, "radius": 1.3, "speed": 5.4, "aggro": 34, "leash": 60,
+    "shotDamage": 12, "shotEvery": 1300, "shotCount": 1, "color": "#ffb02e",
+    "patrol": [[30, 27], [80, 37], [150, 37], [80, 37]]
+  },
+  {
+    "id": "siraiki", "name": "Siraiki", "image": "/assets/bosses/siraiki.png",
+    "lines": ["The show starts now!", "Honk honk!", "Pick a card. Any card.", "Tickets, please!"],
+    "face": [169, 172, 105, 123], "hair": {"style": "curls", "color": "#ff4f6d"}, "nose": [-0.6, 0.25, 0.085],
+    "hp": 900, "height": 4.4, "radius": 1.3, "speed": 4.6, "aggro": 34, "leash": 50,
+    "shotDamage": 9, "shotEvery": 1700, "shotCount": 3, "color": "#ff4f6d",
+    "patrol": [[12, -24], [27, -45], [44, -45], [50, -24]]
+  },
+  {
+    "id": "coder", "name": "Unemployed Coder", "image": "/assets/bosses/coder.png",
+    "lines": ["Happy Coding!", "It works on my machine.", "Have you tried turning it off?", "Just one more semicolon.", "Hire me!"],
+    "face": [236, 164, 87, 121], "hair": {"style": "short", "color": "#221d1a"}, "nose": null,
+    "hp": 1600, "height": 6, "radius": 1.8, "speed": 5, "aggro": 42, "leash": 60,
+    "shotDamage": 11, "shotEvery": 1500, "shotCount": 5, "color": "#b06bff",
+    "patrol": [[90, -40], [130, -40], [130, 5], [90, 5]]
+  },
+  {
+    "id": "exam", "name": "The Final Exam", "image": "", "final": true,
+    "lines": ["Everything is in the course.", "You have three hours. Or minutes.", "Use of calculator is not allowed.", "Attempt all questions.", "Question 5 has parts a to z.", "Pens down!"],
+    "face": [0, 0, 1, 1], "hair": {"style": "short", "color": "#111111"}, "nose": null,
+    "hp": 2400, "height": 7.6, "radius": 1.9, "speed": 5.2, "aggro": 60, "leash": 90,
+    "shotDamage": 10, "shotEvery": 1100, "shotCount": 7, "color": "#ff3b2f",
+    "patrol": [[-50, -30], [-26, -30], [-26, 8], [-50, 8]]
+  }
+]
